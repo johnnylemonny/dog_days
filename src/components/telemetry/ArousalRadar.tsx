@@ -1,147 +1,144 @@
 import React from 'react';
-import { ArousalCategory } from '../../types';
 import { Activity, Heart, Flame } from 'lucide-react';
+import { ArousalCategory } from '../../types';
 
 interface ArousalRadarProps {
-  arousalLevel: number;
-  interestIndex: number;
-  category: ArousalCategory;
-  heartRateBpm: number;
+  canineInterestIndex: number; // 0 - 100
+  arousalLevel: number; // 0 - 100
+  arousalCategory: ArousalCategory;
+  estimatedHeartRateBpm: number;
 }
 
 export const ArousalRadar: React.FC<ArousalRadarProps> = ({
+  canineInterestIndex,
   arousalLevel,
-  interestIndex,
-  category,
-  heartRateBpm,
+  arousalCategory,
+  estimatedHeartRateBpm,
 }) => {
-  const categoryConfig: Record<
-    ArousalCategory,
-    { label: string; bg: string; text: string; border: string; desc: string }
-  > = {
-    calm: {
-      label: 'Calm & Grounded',
-      bg: 'bg-emerald-950/60',
-      text: 'text-emerald-300',
-      border: 'border-emerald-500/50',
-      desc: 'Resting parasympathetic tone. Ready for gentle mental work.',
-    },
-    engaged: {
-      label: 'Alert & Focused',
-      bg: 'bg-sky-950/60',
-      text: 'text-sky-300',
-      border: 'border-sky-500/50',
-      desc: 'Optimal cognitive arousal. High curiosity & learning readiness.',
-    },
-    overstimulated: {
-      label: 'Sensory Overdrive',
-      bg: 'bg-amber-950/60',
-      text: 'text-amber-300',
-      border: 'border-amber-500/50',
-      desc: 'High sensory inputs. Needs decompression or structured activity.',
-    },
-    anxious: {
-      label: 'Hyper-Vigilant',
-      bg: 'bg-orange-950/60',
-      text: 'text-orange-300',
-      border: 'border-orange-500/50',
-      desc: 'Elevated cortisol and startle readiness. Seek calm perimeter.',
-    },
-    reactive: {
-      label: 'Peak Adrenaline Drive',
-      bg: 'bg-rose-950/60',
-      text: 'text-rose-300',
-      border: 'border-rose-500/50',
-      desc: 'Sympathetic arousal spike. Instant kinetic response triggered.',
-    },
+  const getArousalBadge = (category: ArousalCategory) => {
+    switch (category) {
+      case 'calm':
+        return {
+          label: 'Calm & Content',
+          bg: 'bg-emerald-50 dark:bg-emerald-950/70 border-emerald-300 dark:border-emerald-700/60 text-emerald-700 dark:text-emerald-400',
+        };
+      case 'engaged':
+        return {
+          label: 'Alert & Curious',
+          bg: 'bg-sky-50 dark:bg-sky-950/70 border-sky-300 dark:border-sky-700/60 text-sky-700 dark:text-sky-400',
+        };
+      case 'overstimulated':
+        return {
+          label: 'Sensory Overload',
+          bg: 'bg-amber-50 dark:bg-amber-950/70 border-amber-300 dark:border-amber-700/60 text-amber-700 dark:text-amber-400',
+        };
+      case 'reactive':
+        return {
+          label: 'High Reaction State',
+          bg: 'bg-rose-50 dark:bg-rose-950/70 border-rose-300 dark:border-rose-700/60 text-rose-700 dark:text-rose-400',
+        };
+      default:
+        return {
+          label: 'Balanced',
+          bg: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300',
+        };
+    }
   };
 
-  const currentCfg = categoryConfig[category] || categoryConfig.engaged;
-
-  // Heartbeat animation duration based on BPM (e.g. 100 bpm = 0.6s per beat)
-  const beatDuration = (60 / Math.max(50, heartRateBpm)).toFixed(2);
+  const badge = getArousalBadge(arousalCategory);
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md space-y-3.5">
+    <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-4 shadow-sm dark:shadow-xl backdrop-blur-md space-y-3.5">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-2">
-          <Activity className="h-4 w-4 text-sky-400" />
-          Neuro-Arousal & Biometrics
+      <div className="flex items-center justify-between border-b dark:border-slate-800 border-slate-200 pb-2.5">
+        <h3 className="text-xs font-black uppercase tracking-wider dark:text-slate-200 text-slate-800 flex items-center gap-2">
+          <Activity className="h-4 w-4 text-sky-500" />
+          Dog Arousal & Heart Pulse
         </h3>
         <span
-          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${currentCfg.bg} ${currentCfg.text} ${currentCfg.border}`}
+          className={`text-[10px] font-bold font-mono px-2.5 py-0.5 rounded-full border ${badge.bg}`}
         >
-          {currentCfg.label}
+          {badge.label}
         </span>
       </div>
 
-      {/* Dual Metric Gauges */}
+      {/* Main Metrics 2-Column */}
       <div className="grid grid-cols-2 gap-3">
-        {/* Canine Interest Index */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex flex-col justify-between">
+        {/* Sensory Magnetism (Interest) */}
+        <div className="rounded-xl border dark:border-slate-800/80 border-slate-200 dark:bg-slate-950/60 bg-slate-50 p-3 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-slate-400 uppercase">
-              Sensory Magnetism
+            <span className="text-[10px] font-mono uppercase tracking-wider dark:text-slate-400 text-slate-500 font-bold">
+              Curiosity Level
             </span>
-            <Flame className="h-3.5 w-3.5 text-amber-400" />
+            <Flame className="h-3.5 w-3.5 text-amber-500" />
           </div>
-          <div className="my-1 flex items-baseline gap-1">
-            <span className="text-2xl font-black text-amber-400 font-mono">
-              {interestIndex}
+          <div className="flex items-baseline gap-1">
+            <span className="text-2xl font-black text-amber-500 dark:text-amber-400 font-mono">
+              {canineInterestIndex}
             </span>
-            <span className="text-xs text-slate-500 font-mono">/100</span>
+            <span className="text-[10px] dark:text-slate-400 text-slate-500 font-mono">/100</span>
           </div>
           {/* Progress Bar */}
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full rounded-full dark:bg-slate-800 bg-slate-200 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-500"
-              style={{ width: `${interestIndex}%` }}
+              className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full transition-all duration-500"
+              style={{ width: `${canineInterestIndex}%` }}
             />
           </div>
         </div>
 
-        {/* Estimated Heart Rate */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex flex-col justify-between">
+        {/* Heart Telemetry */}
+        <div className="rounded-xl border dark:border-slate-800/80 border-slate-200 dark:bg-slate-950/60 bg-slate-50 p-3 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-slate-400 uppercase">
-              Heart Telemetry
+            <span className="text-[10px] font-mono uppercase tracking-wider dark:text-slate-400 text-slate-500 font-bold">
+              Heart Rate
             </span>
-            <Heart
-              className="h-3.5 w-3.5 text-rose-500 fill-rose-500 animate-pulse"
-              style={{ animationDuration: `${beatDuration}s` }}
-            />
+            <Heart className="h-3.5 w-3.5 text-rose-500 animate-pulse" />
           </div>
-          <div className="my-1 flex items-baseline gap-1">
-            <span className="text-2xl font-black text-rose-400 font-mono">
-              ~{heartRateBpm}
+          <div className="flex items-baseline gap-1">
+            <span className="text-2xl font-black text-rose-600 dark:text-rose-400 font-mono">
+              ~{estimatedHeartRateBpm}
             </span>
-            <span className="text-xs text-slate-500 font-mono">BPM</span>
+            <span className="text-[10px] dark:text-slate-400 text-slate-500 font-mono">BPM</span>
           </div>
-          {/* Progress Bar */}
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          {/* Heart Rate Indicator Bar */}
+          <div className="h-1.5 w-full rounded-full dark:bg-slate-800 bg-slate-200 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-rose-600 to-rose-400 rounded-full transition-all duration-500"
-              style={{ width: `${Math.min(100, ((heartRateBpm - 50) / 130) * 100)}%` }}
+              className="h-full bg-gradient-to-r from-pink-500 to-rose-500 rounded-full transition-all duration-500"
+              style={{
+                width: `${Math.min(100, Math.max(10, ((estimatedHeartRateBpm - 60) / 120) * 100))}%`,
+              }}
             />
           </div>
         </div>
       </div>
 
-      {/* Arousal Meter Level Bar */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-slate-400">Cortisol & Arousal Potential:</span>
-          <span className="font-mono text-sky-400 font-bold">{arousalLevel}%</span>
+      {/* Arousal Gauge Bar */}
+      <div className="space-y-1 pt-1">
+        <div className="flex items-center justify-between text-[10.5px]">
+          <span className="dark:text-slate-400 text-slate-600 font-medium">Emotional Excitement Level:</span>
+          <span className="font-mono font-bold text-sky-600 dark:text-sky-400">
+            {arousalLevel}%
+          </span>
         </div>
-        <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden p-0.5">
+        <div className="h-2 w-full rounded-full dark:bg-slate-800 bg-slate-200 overflow-hidden p-0.5">
           <div
-            className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 rounded-full transition-all duration-500"
+            className={`h-full rounded-full transition-all duration-500 ${
+              arousalLevel > 75
+                ? 'bg-gradient-to-r from-amber-400 to-rose-500'
+                : arousalLevel > 40
+                ? 'bg-gradient-to-r from-emerald-400 to-sky-400'
+                : 'bg-emerald-400'
+            }`}
             style={{ width: `${arousalLevel}%` }}
           />
         </div>
-        <p className="text-[10.5px] text-slate-400 italic">
-          {currentCfg.desc}
+        <p className="text-[10px] dark:text-slate-400 text-slate-500 italic mt-1">
+          {arousalLevel > 75
+            ? 'High excitement. Great time for a calming snuffle search.'
+            : arousalLevel > 40
+            ? 'Optimal learning state. Curious and eager to explore.'
+            : 'Calm and rested pack state.'}
         </p>
       </div>
     </div>

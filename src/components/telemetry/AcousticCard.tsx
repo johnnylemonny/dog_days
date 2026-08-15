@@ -1,6 +1,6 @@
 import React from 'react';
 import { AcousticVector } from '../../types';
-import { Radio, Play } from 'lucide-react';
+import { Radio, Volume2 } from 'lucide-react';
 import { playCanineAcousticTone } from '../../lib/audio/canineAcoustics';
 
 interface AcousticCardProps {
@@ -16,90 +16,80 @@ export const AcousticCard: React.FC<AcousticCardProps> = ({
   onSelectVector,
   soundEnabled,
 }) => {
-  const handlePlaySound = (
-    e: React.MouseEvent,
-    vector: AcousticVector
-  ) => {
+  const handlePlaySound = (e: React.MouseEvent, vector: AcousticVector) => {
     e.stopPropagation();
     if (!soundEnabled) return;
 
-    if (vector.frequencyHz > 15000) {
-      playCanineAcousticTone('ultrasound_whistle', 1.0);
+    if (vector.frequencyType === 'ultrasound' || vector.frequencyHz > 15000) {
+      playCanineAcousticTone('ultrasound_whistle', 1.2);
     } else if (vector.frequencyHz > 4000) {
       playCanineAcousticTone('appliance_whine', 1.0);
     } else {
-      playCanineAcousticTone('calming_hum', 1.0);
+      playCanineAcousticTone('calming_hum', 1.5);
     }
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md space-y-3">
+    <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-4 shadow-sm dark:shadow-xl backdrop-blur-md space-y-3.5">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-2">
-          <Radio className="h-4 w-4 text-sky-400" />
-          Acoustic & Ultrasound Stressors ({acousticVectors.length})
+      <div className="flex items-center justify-between border-b dark:border-slate-800 border-slate-200 pb-2.5">
+        <h3 className="text-xs font-black uppercase tracking-wider dark:text-slate-200 text-slate-800 flex items-center gap-2">
+          <Radio className="h-4 w-4 text-sky-500" />
+          Secret Sounds (High-Frequency Hearing)
         </h3>
-        <span className="text-[10px] font-mono text-sky-400 bg-sky-950/70 border border-sky-800/40 px-2 py-0.5 rounded-full">
-          40Hz - 65,000Hz Range
+        <span className="text-[10px] font-mono text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 border border-sky-300 dark:border-sky-800/40 px-2 py-0.5 rounded-full font-bold">
+          40 Hz - 65 kHz Range
         </span>
       </div>
 
-      {/* Vectors List */}
+      {/* Sounds List */}
       <div className="space-y-2">
-        {acousticVectors.map((acoustic) => {
-          const isSelected = selectedVectorId === acoustic.id;
-
-          const stressBadge = {
-            calming: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/40',
-            neutral: 'bg-slate-900 text-slate-300 border-slate-700',
-            distracting: 'bg-amber-950/60 text-amber-300 border-amber-500/40',
-            alarm: 'bg-rose-950/60 text-rose-300 border-rose-500/40 animate-pulse',
-          }[acoustic.stressFactor];
+        {acousticVectors.map((vector) => {
+          const isSelected = selectedVectorId === vector.id;
 
           return (
-            <div
-              key={acoustic.id}
-              onClick={() => onSelectVector(isSelected ? null : acoustic.id)}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            <button
+              key={vector.id}
+              onClick={() => onSelectVector(isSelected ? null : vector.id)}
+              className={`w-full p-2.5 rounded-xl text-left transition-all cursor-pointer border ${
                 isSelected
-                  ? 'border-sky-400 bg-sky-950/40 ring-2 ring-sky-400/30'
-                  : 'border-slate-800/80 bg-slate-950/60 hover:border-slate-700 hover:bg-slate-800/40'
+                  ? 'border-sky-500 dark:border-sky-400/80 bg-sky-50 dark:bg-sky-950/40 ring-1 ring-sky-400/30'
+                  : 'dark:border-slate-800/80 border-slate-200 dark:bg-slate-950/60 bg-slate-50 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                  <Radio className="h-3.5 w-3.5 text-sky-400" />
-                  {acoustic.source}
-                </span>
-                <span
-                  className={`text-[9.5px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border ${stressBadge}`}
-                >
-                  {acoustic.stressFactor}
-                </span>
-              </div>
-
-              <p className="text-[11px] text-slate-300 leading-relaxed mt-1.5">
-                {acoustic.description}
-              </p>
-
-              <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mt-2 pt-2 border-t border-slate-800/60">
-                <span className="text-sky-300 font-bold flex items-center gap-1">
-                  Freq: {acoustic.frequencyHz.toLocaleString()} Hz ({acoustic.intensityDb} dB)
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-xs font-bold dark:text-slate-200 text-slate-800 flex items-center gap-1.5 truncate">
+                  <span className="h-2 w-2 rounded-full bg-sky-400 animate-ping" />
+                  {vector.source}
                 </span>
 
                 {/* Simulate Tone Button */}
-                <button
-                  onClick={(e) => handlePlaySound(e, acoustic)}
-                  disabled={!soundEnabled}
-                  className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950 border border-sky-800/60 text-sky-300 hover:bg-sky-900 text-[10px] font-semibold transition-colors cursor-pointer"
-                  title="Simulate acoustic frequency via Web Audio API"
-                >
-                  <Play className="h-2.5 w-2.5 fill-sky-300" />
-                  <span>Simulate Tone</span>
-                </button>
+                {soundEnabled && (
+                  <button
+                    onClick={(e) => handlePlaySound(e, vector)}
+                    className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10px] font-bold transition-colors shrink-0 shadow-xs cursor-pointer"
+                    title="Simulate Sound in Web Audio (Tone & Pitch)"
+                  >
+                    <Volume2 className="h-3 w-3" />
+                    <span>Play Tone</span>
+                  </button>
+                )}
               </div>
-            </div>
+
+              <p className="text-[11px] dark:text-slate-400 text-slate-600 line-clamp-2 leading-relaxed">
+                {vector.description}
+              </p>
+
+              {/* Frequency & Loudness */}
+              <div className="flex items-center justify-between mt-2 pt-2 border-t dark:border-slate-800/80 border-slate-200/80 text-[10px] font-mono">
+                <span className="text-sky-700 dark:text-sky-400 font-bold">
+                  Frequency: {vector.frequencyHz > 1000 ? `${(vector.frequencyHz / 1000).toFixed(1)} kHz` : `${vector.frequencyHz} Hz`}
+                </span>
+                <span className="dark:text-slate-400 text-slate-500 font-medium">
+                  {vector.intensityDb} dB • {vector.stressFactor}
+                </span>
+              </div>
+            </button>
           );
         })}
       </div>

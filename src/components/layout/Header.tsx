@@ -37,31 +37,28 @@ export const Header: React.FC<HeaderProps> = ({
   const hasKey = isCustomKeySet || !!getStoredApiKey();
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md px-4 lg:px-6 py-3 transition-colors">
-      <div className="flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 w-full border-b transition-colors dark:border-slate-800/80 border-slate-200/90 dark:bg-slate-950/90 bg-white/90 backdrop-blur-md px-4 lg:px-6 py-3 shadow-xs">
+      <div className="flex items-center justify-between gap-4 max-w-[1720px] mx-auto">
         {/* Logo & Brand Title */}
         <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-sky-500 shadow-lg shadow-amber-500/20 ring-1 ring-white/20">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-sky-500 shadow-md shadow-amber-500/20 ring-1 ring-white/20">
             <Eye className="h-5 w-5 text-slate-950 stroke-[2.5]" />
-            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-sky-500 text-[9px] font-black text-slate-950 ring-2 ring-slate-950">
+            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-sky-500 text-[9px] font-black text-slate-950 ring-2 dark:ring-slate-950 ring-white">
               AI
             </span>
           </div>
 
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-black tracking-tight text-white sm:text-lg flex items-center gap-1.5">
-                Canis<span className="text-amber-400">Vision</span>
-                <span className="text-[11px] font-semibold text-sky-400 px-1.5 py-0.5 rounded-md bg-sky-950/70 border border-sky-800/60 hidden sm:inline-block">
-                  STUDIO
-                </span>
+              <h1 className="text-base font-black tracking-tight dark:text-white text-slate-900 sm:text-lg flex items-center gap-1">
+                Canis<span className="text-amber-500 dark:text-amber-400">Vision</span>
               </h1>
-              <span className="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-800/50 px-2 py-0.5 rounded-full hidden md:inline-flex items-center gap-1">
-                <Sparkles className="h-2.5 w-2.5" /> DEV.to Weekend Challenge
+              <span className="text-[10px] font-bold dark:text-amber-300 text-amber-700 dark:bg-amber-950/60 bg-amber-50 border dark:border-amber-800/50 border-amber-300 px-2 py-0.5 rounded-full hidden md:inline-flex items-center gap-1">
+                <Sparkles className="h-2.5 w-2.5" /> DEV.to Challenge
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 hidden sm:block">
-              Canine Neuro-Behavioral & Biophysical Sensory Telemetry
+            <p className="text-[11px] dark:text-slate-400 text-slate-500 hidden sm:block">
+              Canine Senses Simulation & Behavioral Telemetry
             </p>
           </div>
         </div>
@@ -71,16 +68,16 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Active Model Pill */}
           <button
             onClick={onOpenKeyModal}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900/90 text-xs font-mono text-slate-300 hover:border-amber-500/50 hover:bg-slate-800 transition-all cursor-pointer group"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-slate-100/90 text-xs font-mono dark:text-slate-300 text-slate-700 hover:border-amber-500/50 transition-all cursor-pointer group"
             title="Configure Google Gemini Model & API Key"
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                hasKey ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                hasKey ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
               }`}
             />
-            <span className="hidden md:inline text-slate-400">Model:</span>
-            <span className="font-semibold text-sky-300 group-hover:text-amber-300 transition-colors">
+            <span className="hidden md:inline dark:text-slate-400 text-slate-500">Model:</span>
+            <span className="font-semibold text-sky-600 dark:text-sky-300 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
               {currentModel}
             </span>
           </button>
@@ -88,10 +85,10 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Key Vault Button */}
           <button
             onClick={onOpenKeyModal}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shadow-sm ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shadow-xs ${
               hasKey
-                ? 'border border-emerald-500/40 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40'
-                : 'border border-amber-500/40 bg-amber-950/30 text-amber-300 hover:bg-amber-900/40 animate-pulse'
+                ? 'border dark:border-emerald-500/40 border-emerald-300 dark:bg-emerald-950/30 bg-emerald-50 dark:text-emerald-300 text-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
+                : 'border dark:border-amber-500/40 border-amber-300 dark:bg-amber-950/30 bg-amber-50 dark:text-amber-300 text-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 animate-pulse'
             }`}
           >
             <Key className="h-3.5 w-3.5" />
@@ -103,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Science Guide */}
           <button
             onClick={onOpenBiophysicsGuide}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-xs font-medium text-slate-300 hover:border-sky-500/50 hover:text-sky-300 hover:bg-slate-800 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 text-xs font-medium dark:text-slate-300 text-slate-700 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-300 transition-all cursor-pointer"
             title="Biophysics & Science Documentation"
           >
             <BookOpen className="h-3.5 w-3.5" />
@@ -113,21 +110,21 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Sound FX Toggle */}
           <button
             onClick={onToggleSound}
-            className="p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white hover:border-slate-700 transition-all cursor-pointer"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
             title={soundEnabled ? 'Disable Audio Simulation' : 'Enable Audio Simulation'}
             aria-label="Toggle Sound Effects"
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-sky-400" />
+              <Volume2 className="h-4 w-4 text-sky-500 dark:text-sky-400" />
             ) : (
-              <VolumeX className="h-4 w-4 text-slate-500" />
+              <VolumeX className="h-4 w-4 text-slate-400" />
             )}
           </button>
 
           {/* Keyboard Shortcuts */}
           <button
             onClick={onOpenShortcuts}
-            className="p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-amber-400 hover:border-slate-700 transition-all cursor-pointer hidden sm:flex"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer hidden sm:flex"
             title="Keyboard Shortcuts"
             aria-label="Keyboard Shortcuts"
           >
@@ -137,14 +134,14 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Theme Toggle */}
           <button
             onClick={onToggleTheme}
-            className="p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-amber-400 hover:border-slate-700 transition-all cursor-pointer"
-            title="Toggle High-Contrast Theme"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer"
+            title="Toggle Light / Dark Mode"
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4" />
+              <Sun className="h-4 w-4 text-amber-400" />
             ) : (
-              <Moon className="h-4 w-4" />
+              <Moon className="h-4 w-4 text-slate-700" />
             )}
           </button>
 
@@ -153,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://github.com/johnnylemonny/dog_days"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white hover:border-slate-700 transition-all"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all"
             title="View on GitHub (johnnylemonny/dog_days)"
             aria-label="GitHub Repository"
           >

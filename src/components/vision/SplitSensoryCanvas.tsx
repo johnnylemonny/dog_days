@@ -79,6 +79,7 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
 
     img.onerror = () => {
       console.error('Failed to load image from source:', imageUrl);
+      setImageLoaded(true); // Don't hang forever
     };
   }, [
     imageUrl,
@@ -148,7 +149,7 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden select-none shadow-2xl group ${
+      className={`relative w-full rounded-2xl border dark:border-slate-800 border-slate-300 dark:bg-slate-950 bg-slate-900 overflow-hidden select-none shadow-2xl group ${
         isFullscreen ? 'h-screen' : 'aspect-[16/10] max-h-[640px]'
       }`}
       onPointerMove={handlePointerMove}
@@ -159,7 +160,7 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
       }}
     >
       {/* Zoom & Fullscreen Action Bar */}
-      <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1 backdrop-blur-md shadow-lg">
+      <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 rounded-xl border dark:border-slate-800 border-slate-700 bg-slate-950/80 p-1 backdrop-blur-md shadow-lg">
         <button
           onClick={() => setZoom((z) => Math.min(2.5, z + 0.25))}
           className="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 transition-colors"
@@ -202,27 +203,29 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
 
       {/* Mode Badge - Left Top (Human Trichromacy) */}
       <div className="absolute top-3 left-3 z-20 pointer-events-none flex items-center gap-2">
-        <span className="rounded-lg border border-white/20 bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-md">
-          Human Eye (Trichromacy)
+        <span className="rounded-lg border border-white/20 bg-slate-950/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-md">
+          Human Vision (Full Color)
         </span>
       </div>
 
       {/* Mode Badge - Right Top (Canine Dichromacy) */}
       <div className="absolute top-3 right-32 z-20 pointer-events-none hidden sm:flex items-center gap-2">
-        <span className="rounded-lg border border-amber-400/50 bg-amber-950/80 px-2.5 py-1 text-[11px] font-bold text-amber-300 shadow-lg backdrop-blur-md flex items-center gap-1.5">
+        <span className="rounded-lg border border-amber-400/50 bg-amber-950/85 px-2.5 py-1 text-[11px] font-bold text-amber-300 shadow-lg backdrop-blur-md flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-          Canine Vision (Dichromatic)
+          Dog Vision (Blue & Yellow)
         </span>
       </div>
 
-      {/* Layer 1: Base Human Trichromatic Canvas (Full View) */}
+      {/* Layer 1: Base Human Trichromatic Canvas */}
       <div
         className="absolute inset-0 flex items-center justify-center transition-transform duration-100"
         style={{ transform: `scale(${zoom})` }}
       >
         <canvas
           ref={humanCanvasRef}
-          className="max-h-full max-w-full object-contain"
+          aria-label="Human full-color visual spectrum canvas"
+          role="img"
+          className="h-full w-full object-cover"
         />
       </div>
 
@@ -236,7 +239,9 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
       >
         <canvas
           ref={canineCanvasRef}
-          className="max-h-full max-w-full object-contain"
+          aria-label="Canine dichromatic visual spectrum canvas"
+          role="img"
+          className="h-full w-full object-cover"
         />
       </div>
 
@@ -290,7 +295,7 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/90 text-slate-400 gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-3 border-amber-400 border-t-transparent" />
           <span className="text-xs font-semibold tracking-wide text-slate-300">
-            Rendering Biophysical Optics...
+            Rendering Canine Optics...
           </span>
         </div>
       )}

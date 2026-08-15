@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { DesktopStudio } from './components/DesktopStudio';
@@ -34,13 +34,24 @@ export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [hasKey, setHasKey] = useState(hasApiKey());
 
+  // Sync theme with document root element
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    }
+  }, [theme]);
+
   const handleKeyUpdated = () => {
     setHasKey(hasApiKey());
   };
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    document.documentElement.classList.toggle('dark');
   };
 
   const handleOpenExport = (payload: {
@@ -53,7 +64,13 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-amber-400 selection:text-slate-950 ${theme}`}>
+    <div
+      className={`min-h-screen flex flex-col transition-colors duration-200 ${
+        theme === 'dark'
+          ? 'bg-slate-950 text-slate-100 selection:bg-amber-400 selection:text-slate-950'
+          : 'bg-slate-50 text-slate-900 selection:bg-amber-400 selection:text-slate-950'
+      }`}
+    >
       {/* Top Application Header */}
       <Header
         onOpenKeyModal={() => setIsKeyModalOpen(true)}

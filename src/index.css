@@ -1,18 +1,30 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --color-canine-amber: #FFD166;
     --color-canine-blue: #118AB2;
     --color-canine-emerald: #06D6A0;
     --color-canine-rose: #EF476F;
-    --color-canine-bg: #0A0E17;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #030712;
+    color: #f8fafc;
+  }
+
+  html.light {
+    color-scheme: light;
+    background-color: #f8fafc;
+    color: #0f172a;
   }
 
   body {
-    background-color: #030712;
-    color: #f8fafc;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -23,21 +35,25 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.4);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
+  background: rgba(100, 116, 139, 0.6);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 209, 102, 0.6);
+  background: rgba(245, 158, 11, 0.8);
 }
 
 /* Range input styling */
 input[type="range"] {
-  accent-color: #FFD166;
+  accent-color: #f59e0b;
 }
 
 /* Print Styles */

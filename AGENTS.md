@@ -1,11 +1,12 @@
 # AGENTS.md — CanisVision Developer & AI Agent Context
 
 ## 1. Project Overview
-**CanisVision** is a canine neuro-behavioral sensory simulation and environmental telemetry studio created for the **DEV.to Weekend Challenge (Dog Days Edition)** in the **Build on Google AI** category.
+**CanisVision** is a canine senses simulation and environmental telemetry studio created for the **DEV.to Weekend Challenge (Dog Days Edition)** in the **Build on Google AI** category.
 
 - **Author & Copyright:** `johnnylemonny` (`Webilo`)
-- **Primary Technology Stack:** React 19, TypeScript 5.7+, Vite 6, Tailwind CSS v4, Lucide React, HTML5 Canvas API, Web Audio API, `@google/genai` (Google Gen AI SDK).
+- **Primary Technology Stack:** React 19, TypeScript 5.9, Vite 6, Tailwind CSS v4, Lucide React, HTML5 Canvas API, Web Audio API, Web Speech API (English TTS), `@google/genai` (Google Gen AI SDK).
 - **Target Category:** *Build on Google AI* (using `gemini-3.1-flash-lite` and `gemini-3.5-flash` with structured JSON schema outputs).
+- **Hosting:** GitHub Pages via automated workflow (`.github/workflows/deploy.yml`).
 
 ---
 
@@ -16,7 +17,7 @@ src/
 ├── types/                # Strict TypeScript interfaces
 ├── lib/
 │   ├── vision/          # Biophysical optical algorithms (Brettel-Neitz canine dichromacy, tapetum lucidum, 20/75 acuity blur)
-│   ├── audio/           # Web Audio API frequency sweep & ultrasound simulator (40Hz - 65kHz)
+│   ├── audio/           # Web Audio API frequency sweep & ultrasound simulator (40Hz - 65kHz) + English TTS
 │   ├── gemini/          # GoogleGenAI API wrapper, model registry, keyVault, prompt & structured schema
 │   ├── fixtures/        # Pre-analyzed demo scene fixtures & canine breed profiles
 │   └── utils.ts         # Formatting, Markdown report export, downloads
@@ -24,19 +25,19 @@ src/
     ├── layout/          # Header, Footer
     ├── vision/          # SplitSensoryCanvas, SpectrumLoupe, VectorOverlay, VisionControls
     ├── telemetry/       # TelemetryDashboard, CanineMonologueCard, ArousalRadar, ScentRadarCard, AcousticCard, HazardSafetyCard, EnrichmentPlan
-    ├── controls/        # SceneSelector, BreedSelector, ApiKeyModal
-    ├── modals/          # BiophysicsGuideModal, KeyboardShortcutsModal, ExportReportModal
+    ├── controls/        # SceneSelector, BreedSelector
+    ├── modals/          # ApiKeyModal, BiophysicsGuideModal, KeyboardShortcutsModal, ExportReportModal
     └── DesktopStudio.tsx# Desktop-First workstation orchestrator
 ```
 
 ---
 
-## 3. Core Design Principles
+## 3. Core Design & Usability Principles
 
-1. **Biophysical Rigor:** Canine vision is **dichromatic** (S-cones ~429nm blue, M-cones ~555nm yellow). Reds/greens collapse into yellows/tans/grays. Static visual acuity is ~20/75. Dogs have a *tapetum lucidum* amplifying twilight light and a high flicker-fusion rate (70-85Hz).
-2. **Zero Friction for Evaluators:** The app includes 5 pre-computed, realistic scenario fixtures (`src/lib/fixtures/demoScenes.ts`). Evaluators can test 100% of the UI, animations, audio synthesis, and telemetry with 1 click without needing an API key.
+1. **Biophysical Rigor with Accessible Copywriting:** Canine vision is **dichromatic** (S-cones ~429nm blue, M-cones ~555nm yellow). Reds/greens collapse into yellows/tans/grays. Visual acuity is ~20/75. The UI presents this science in engaging, accessible language for dog owners and judges.
+2. **Zero Friction for Evaluators:** The app includes 5 pre-computed scenario fixtures (`src/lib/fixtures/demoScenes.ts`). Evaluators can test 100% of the UI, animations, audio synthesis, and telemetry with 1 click without needing an API key.
 3. **Safe Client-Side BYOK:** All API keys are stored in `localStorage` (`canisvision_gemini_api_key`), never transmitted to third-party endpoints or logged.
-4. **Desktop-First Workstation:** Optimized for desktop screens with a 3-column panoramic layout, keyboard shortcuts (`Space`, `1-5`, `H`, `S`, `Z`, `L`, `F`, `M`), and interactive magnifier loupe.
+4. **Desktop-First Workstation with Theme Engine:** Optimized for desktop screens with a 3-column panoramic layout, keyboard shortcuts (`Space`, `1-5`, `H`, `S`, `Z`, `L`, `F`, `M`), interactive magnifier loupe, and crisp Light/Dark mode switcher.
 
 ---
 

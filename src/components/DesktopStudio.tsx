@@ -107,7 +107,6 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
     setAnalysisError(null);
 
     try {
-      // Determine MIME type
       const mimeType = imgUrl.startsWith('data:image/png')
         ? 'image/png'
         : 'image/jpeg';
@@ -147,7 +146,6 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
   // Global Keyboard Shortcuts Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if user is typing in an input
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) {
         return;
       }
@@ -197,9 +195,9 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
     <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-4 lg:px-6 py-4 space-y-4">
       {/* Alert Banner if Error or Setup Note */}
       {analysisError && (
-        <div className="flex items-center justify-between p-3 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-300 text-xs shadow-lg animate-in fade-in">
+        <div className="flex items-center justify-between p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs shadow-md animate-in fade-in">
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-amber-400 shrink-0" />
+            <AlertCircle className="h-4 w-4 text-amber-500 shrink-0" />
             <span>{analysisError}</span>
           </div>
           <button
@@ -254,24 +252,24 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
           />
 
           {/* Scene Meta Bar */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5 shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+          <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-3.5 shadow-sm dark:shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-white text-sm">
+                <h3 className="font-bold dark:text-white text-slate-900 text-sm">
                   {currentScene.title}
                 </h3>
-                <span className="font-mono text-[10px] text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-800/40 capitalize">
+                <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400 dark:bg-amber-950/60 bg-amber-50 px-2 py-0.5 rounded-full border dark:border-amber-800/40 border-amber-300 capitalize font-bold">
                   {currentScene.category}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] dark:text-slate-400 text-slate-600">
                 {currentScene.description}
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-[11px] text-sky-300 bg-sky-950/80 px-2 py-1 rounded-lg border border-sky-800/40">
-                Subject: <strong>{selectedBreed.name}</strong>
+              <span className="font-mono text-[11px] text-sky-700 dark:text-sky-300 dark:bg-sky-950/80 bg-sky-50 px-2.5 py-1 rounded-lg border dark:border-sky-800/40 border-sky-200 font-semibold">
+                Dog: <strong>{selectedBreed.name}</strong>
               </span>
             </div>
           </div>

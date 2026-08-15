@@ -7,14 +7,10 @@ import { AcousticCard } from './AcousticCard';
 import { HazardSafetyCard } from './HazardSafetyCard';
 import { EnrichmentPlan } from './EnrichmentPlan';
 import {
-  FileDown,
   Sparkles,
-  RefreshCw,
+  FileText,
+  Activity,
   Layers,
-  Brain,
-  Wind,
-  Radio,
-  AlertTriangle,
 } from 'lucide-react';
 
 interface TelemetryDashboardProps {
@@ -28,8 +24,6 @@ interface TelemetryDashboardProps {
   soundEnabled: boolean;
 }
 
-type TelemetryTab = 'all' | 'monologue' | 'scents' | 'acoustics' | 'hazards' | 'enrichment';
-
 export const TelemetryDashboard: React.FC<TelemetryDashboardProps> = ({
   analysis,
   breed,
@@ -40,114 +34,109 @@ export const TelemetryDashboard: React.FC<TelemetryDashboardProps> = ({
   isAnalyzing,
   soundEnabled,
 }) => {
-  const [activeTab, setActiveTab] = useState<TelemetryTab>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'monologue' | 'senses' | 'safety'>(
+    'all'
+  );
 
   return (
     <div className="space-y-4">
-      {/* Top Action Bar */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full scrollbar-none">
-          {(
-            [
-              { id: 'all', label: 'All Telemetry', icon: Layers },
-              { id: 'monologue', label: 'Mind Stream', icon: Brain },
-              { id: 'scents', label: 'Scents', icon: Wind },
-              { id: 'acoustics', label: 'Acoustics', icon: Radio },
-              { id: 'hazards', label: 'Hazards', icon: AlertTriangle },
-              { id: 'enrichment', label: 'Enrichment', icon: Sparkles },
-            ] as { id: TelemetryTab; label: string; icon: React.ElementType }[]
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const isCurrent = activeTab === tab.id;
-
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  isCurrent
-                    ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 font-bold'
-                    : 'border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-1.5 shrink-0">
+      {/* Action Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-2.5 shadow-sm dark:shadow-xl backdrop-blur-md">
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-1">
           <button
-            onClick={onOpenExportReport}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
-            title="Export full canine sensory audit report"
+            onClick={() => setActiveTab('all')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'all'
+                ? 'bg-amber-400 text-slate-950 shadow-xs'
+                : 'dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-slate-800 bg-slate-100 dark:bg-transparent'
+            }`}
           >
-            <FileDown className="h-3.5 w-3.5 text-sky-400" />
-            <span className="hidden sm:inline">Export Report</span>
+            <span className="flex items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5" /> All Insights
+            </span>
           </button>
 
           <button
+            onClick={() => setActiveTab('monologue')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'monologue'
+                ? 'bg-amber-400 text-slate-950 shadow-xs'
+                : 'dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-slate-800 bg-slate-100 dark:bg-transparent'
+            }`}
+          >
+            <span className="flex items-center gap-1.5">
+              <Activity className="h-3.5 w-3.5" /> Dog Thoughts
+            </span>
+          </button>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2">
+          {/* Export Report */}
+          <button
+            onClick={onOpenExportReport}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border dark:border-slate-700 border-slate-300 dark:bg-slate-950/80 bg-slate-50 dark:text-slate-200 text-slate-700 text-xs font-bold hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300 transition-all cursor-pointer shadow-xs"
+            title="Export Senses & Safety Report"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            <span>Export Report</span>
+          </button>
+
+          {/* Re-analyze with Gemini */}
+          <button
             onClick={onReanalyzeWithGemini}
             disabled={isAnalyzing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 text-xs font-bold transition-all shadow-lg shadow-amber-500/20 cursor-pointer disabled:opacity-50"
-            title="Re-run Google Gemini Multimodal analysis on this scene"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black transition-all cursor-pointer shadow-md shadow-amber-500/20 disabled:opacity-50"
+            title="Run Live Multimodal Scene Analysis via Gemini"
           >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${isAnalyzing ? 'animate-spin' : ''}`}
-            />
-            <span>{isAnalyzing ? 'Analyzing...' : 'Gemini AI Telemetry'}</span>
+            <Sparkles className={`h-3.5 w-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />
+            <span>{isAnalyzing ? 'Analyzing...' : 'Gemini AI Analyze'}</span>
           </button>
         </div>
       </div>
 
-      {/* Persistent Arousal Radar Overview */}
-      <ArousalRadar
-        arousalLevel={analysis.arousalLevel}
-        interestIndex={analysis.canineInterestIndex}
-        category={analysis.arousalCategory}
-        heartRateBpm={analysis.estimatedHeartRateBpm}
-      />
+      {/* Tab Contents */}
+      {(activeTab === 'all' || activeTab === 'monologue') && (
+        <>
+          <ArousalRadar
+            canineInterestIndex={analysis.canineInterestIndex}
+            arousalLevel={analysis.arousalLevel}
+            arousalCategory={analysis.arousalCategory}
+            estimatedHeartRateBpm={analysis.estimatedHeartRateBpm}
+          />
 
-      {/* Tabbed Content Views */}
-      <div className="space-y-4">
-        {(activeTab === 'all' || activeTab === 'monologue') && (
           <CanineMonologueCard
             monologue={analysis.monologue}
-            breedName={breed.name}
+            breed={breed}
+            soundEnabled={soundEnabled}
           />
-        )}
+        </>
+      )}
 
-        {(activeTab === 'all' || activeTab === 'scents') && (
+      {(activeTab === 'all' || activeTab === 'senses') && (
+        <>
           <ScentRadarCard
             scentVectors={analysis.scentVectors}
             selectedVectorId={selectedVectorId}
             onSelectVector={onSelectVector}
           />
-        )}
 
-        {(activeTab === 'all' || activeTab === 'acoustics') && (
           <AcousticCard
             acousticVectors={analysis.acousticVectors}
             selectedVectorId={selectedVectorId}
             onSelectVector={onSelectVector}
             soundEnabled={soundEnabled}
           />
-        )}
+        </>
+      )}
 
-        {(activeTab === 'all' || activeTab === 'hazards') && (
-          <HazardSafetyCard
-            hazards={analysis.hazards}
-            selectedVectorId={selectedVectorId}
-            onSelectVector={onSelectVector}
-          />
-        )}
-
-        {(activeTab === 'all' || activeTab === 'enrichment') && (
+      {(activeTab === 'all' || activeTab === 'safety') && (
+        <>
+          <HazardSafetyCard hazards={analysis.hazards} />
           <EnrichmentPlan protocols={analysis.enrichmentPlan} />
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 };

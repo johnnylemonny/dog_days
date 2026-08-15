@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScentVector } from '../../types';
-import { Wind } from 'lucide-react';
+import { Wind, Sparkles } from 'lucide-react';
 
 interface ScentRadarCardProps {
   scentVectors: ScentVector[];
@@ -13,72 +13,78 @@ export const ScentRadarCard: React.FC<ScentRadarCardProps> = ({
   selectedVectorId,
   onSelectVector,
 }) => {
+  const getCategoryColor = (category: string) => {
+    switch (category) {
+      case 'food':
+        return 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/70 border-amber-300 dark:border-amber-800/40';
+      case 'pheromone':
+        return 'text-pink-700 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/70 border-pink-300 dark:border-pink-800/40';
+      case 'human':
+        return 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 border-sky-300 dark:border-sky-800/40';
+      case 'nature':
+        return 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/40';
+      default:
+        return 'text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/70 border-purple-300 dark:border-purple-800/40';
+    }
+  };
+
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md space-y-3">
+    <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-4 shadow-sm dark:shadow-xl backdrop-blur-md space-y-3.5">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-2">
-          <Wind className="h-4 w-4 text-amber-400" />
-          Olfactory Scent Vectors ({scentVectors.length})
+      <div className="flex items-center justify-between border-b dark:border-slate-800 border-slate-200 pb-2.5">
+        <h3 className="text-xs font-black uppercase tracking-wider dark:text-slate-200 text-slate-800 flex items-center gap-2">
+          <Wind className="h-4 w-4 text-amber-500" />
+          Super-Sniffer (Invisible Scent Trails)
         </h3>
-        <span className="text-[10px] font-mono text-amber-400 bg-amber-950/70 border border-amber-800/40 px-2 py-0.5 rounded-full">
-          Vomeronasal Organ
+        <span className="text-[10px] font-mono text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/70 border border-amber-300 dark:border-amber-800/40 px-2 py-0.5 rounded-full font-bold">
+          {scentVectors.length} Scent Zones
         </span>
       </div>
 
-      {/* Scent Vector List */}
-      <div className="space-y-2 max-h-64 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-800">
+      {/* Scent Cards List */}
+      <div className="space-y-2">
         {scentVectors.map((scent) => {
           const isSelected = selectedVectorId === scent.id;
 
-          const categoryColors = {
-            food: 'text-amber-400 border-amber-500/40 bg-amber-950/30',
-            pheromone: 'text-pink-400 border-pink-500/40 bg-pink-950/30',
-            human: 'text-sky-400 border-sky-500/40 bg-sky-950/30',
-            nature: 'text-emerald-400 border-emerald-500/40 bg-emerald-950/30',
-            decay: 'text-purple-400 border-purple-500/40 bg-purple-950/30',
-          };
-
-          const currentStyle =
-            categoryColors[scent.category] || categoryColors.nature;
-
           return (
-            <div
+            <button
               key={scent.id}
-              onClick={() =>
-                onSelectVector(isSelected ? null : scent.id)
-              }
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+              onClick={() => onSelectVector(isSelected ? null : scent.id)}
+              className={`w-full p-2.5 rounded-xl text-left transition-all cursor-pointer border ${
                 isSelected
-                  ? 'border-amber-400 bg-amber-950/40 ring-2 ring-amber-400/30'
-                  : 'border-slate-800/80 bg-slate-950/60 hover:border-slate-700 hover:bg-slate-800/40'
+                  ? 'border-amber-500 dark:border-amber-400/80 bg-amber-50 dark:bg-amber-950/40 ring-1 ring-amber-400/30'
+                  : 'dark:border-slate-800/80 border-slate-200 dark:bg-slate-950/60 bg-slate-50 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                  <Wind className="h-3.5 w-3.5 text-amber-400" />
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-xs font-bold dark:text-slate-200 text-slate-800 flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
                   {scent.label}
                 </span>
                 <span
-                  className={`text-[9.5px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border ${currentStyle}`}
+                  className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border font-bold ${getCategoryColor(
+                    scent.category
+                  )}`}
                 >
                   {scent.category}
                 </span>
               </div>
 
-              <p className="text-[11px] text-slate-300 leading-relaxed mt-1.5">
+              <p className="text-[11px] dark:text-slate-400 text-slate-600 line-clamp-2 leading-relaxed">
                 {scent.description}
               </p>
 
-              <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mt-2 pt-2 border-t border-slate-800/60">
-                <span className="flex items-center gap-1">
-                  Intensity: <strong className="text-amber-400">{scent.intensity}%</strong>
-                </span>
-                <span className="capitalize">
-                  Freshness: <strong className="text-slate-200">{scent.freshness}</strong>
+              {/* Intensity & Freshness */}
+              <div className="flex items-center justify-between mt-2 pt-2 border-t dark:border-slate-800/80 border-slate-200/80 text-[10px] font-mono">
+                <div className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-semibold">
+                  <Sparkles className="h-3 w-3" />
+                  <span>Scent Strength: {scent.intensity}%</span>
+                </div>
+                <span className="dark:text-slate-400 text-slate-500 capitalize">
+                  {scent.freshness}
                 </span>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

@@ -1,38 +1,55 @@
 import React from 'react';
-import { Heart, Sparkles, Shield, Cpu, ExternalLink } from 'lucide-react';
+import { Eye, Sparkles, ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-slate-850 bg-slate-950/80 px-4 lg:px-6 py-4 text-xs text-slate-400 mt-auto">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-3 max-w-7xl mx-auto">
+    <footer className="w-full border-t transition-colors dark:border-slate-800/80 border-slate-200 dark:bg-slate-950/80 bg-white/80 backdrop-blur-md px-4 py-4 mt-auto">
+      <div className="max-w-[1720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs dark:text-slate-400 text-slate-600">
+        {/* Left Branding */}
         <div className="flex items-center gap-2">
-          <span>
-            Created with <Heart className="inline h-3.5 w-3.5 text-rose-500 fill-rose-500" /> for the{' '}
-            <a
-              href="https://dev.to/challenges/weekend-2026-08-13"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-400 font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              DEV.to Weekend Challenge (Dog Days) <ExternalLink className="h-3 w-3" />
-            </a>
+          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-400 text-slate-950 font-bold">
+            <Eye className="h-3.5 w-3.5" />
+          </div>
+          <span className="font-bold dark:text-slate-200 text-slate-800">
+            CanisVision
           </span>
-          <span className="text-slate-600 hidden sm:inline">•</span>
-          <span className="hidden sm:inline font-mono text-slate-300">
-            Author: <strong className="text-white">johnnylemonny</strong>
+          <span className="hidden md:inline dark:text-slate-600 text-slate-300">•</span>
+          <span className="hidden md:inline">
+            Canine Senses Simulation & Behavioral Telemetry
           </span>
         </div>
 
-        <div className="flex items-center gap-4 text-[11px] text-slate-500">
-          <span className="flex items-center gap-1 text-sky-400">
-            <Cpu className="h-3.5 w-3.5" /> Built on Google AI (Gemini Flash)
-          </span>
-          <span className="flex items-center gap-1 text-emerald-400">
-            <Shield className="h-3.5 w-3.5" /> PolyForm Noncommercial 1.0.0
-          </span>
-          <span className="flex items-center gap-1 text-amber-400 hidden lg:inline-flex">
-            <Sparkles className="h-3 w-3" /> 100% Client-Side Safe
-          </span>
+        {/* Center Challenge Attribution */}
+        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+          <span>Created for</span>
+          <a
+            href="https://dev.to/challenges/weekend-2026-08-13"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold dark:text-amber-400 text-amber-600 hover:underline flex items-center gap-1"
+          >
+            <Sparkles className="h-3 w-3" /> DEV.to Weekend Challenge (Dog Days)
+          </a>
+        </div>
+
+        {/* Right Author & Key Safety */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">100% Client-Side BYOK Vault</span>
+          </div>
+
+          <div className="flex items-center gap-1 font-mono text-[11px]">
+            <span>by</span>
+            <a
+              href="https://github.com/johnnylemonny"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold dark:text-sky-400 text-sky-600 hover:underline"
+            >
+              johnnylemonny
+            </a>
+          </div>
         </div>
       </div>
     </footer>

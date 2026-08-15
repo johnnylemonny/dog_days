@@ -4,7 +4,10 @@ let audioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext {
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
     audioCtx = new AudioContextClass();
   }
   if (audioCtx.state === 'suspended') {
@@ -17,7 +20,12 @@ function getAudioContext(): AudioContext {
  * Plays a simulated canine high-frequency acoustic beacon or calming soundscape.
  */
 export function playCanineAcousticTone(
-  type: 'ultrasound_whistle' | 'appliance_whine' | 'calming_hum' | 'radar_ping' | 'bark_sonar',
+  type:
+    | 'ultrasound_whistle'
+    | 'appliance_whine'
+    | 'calming_hum'
+    | 'radar_ping'
+    | 'bark_sonar',
   durationSeconds = 1.2
 ) {
   try {
@@ -79,7 +87,7 @@ export function playCanineAcousticTone(
 }
 
 /**
- * Reads aloud the canine internal monologue using the Web Speech Synthesis API.
+ * Reads aloud the canine internal monologue using the Web Speech Synthesis API with a natural English accent.
  */
 export function speakCanineMonologue(text: string, onEnd?: () => void) {
   if (!('speechSynthesis' in window)) return;
@@ -87,8 +95,39 @@ export function speakCanineMonologue(text: string, onEnd?: () => void) {
   window.speechSynthesis.cancel(); // Stop any previous speech
 
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 1.05;
-  utterance.pitch = 1.15; // Slightly playful/curious pitch
+  utterance.lang = 'en-US';
+  utterance.rate = 1.02;
+  utterance.pitch = 1.1; // Slightly playful/curious tone
+
+  // Select natural English voice
+  const selectEnglishVoice = () => {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      const preferredEnglishVoice =
+        voices.find(
+          (v) =>
+            v.lang.startsWith('en') &&
+            (v.name.includes('Natural') ||
+              v.name.includes('Google') ||
+              v.name.includes('Jenny') ||
+              v.name.includes('Samantha') ||
+              v.name.includes('US English') ||
+              v.name.includes('United States'))
+        ) ||
+        voices.find((v) => v.lang === 'en-US') ||
+        voices.find((v) => v.lang.startsWith('en'));
+
+      if (preferredEnglishVoice) {
+        utterance.voice = preferredEnglishVoice;
+      }
+    }
+  };
+
+  selectEnglishVoice();
+
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = selectEnglishVoice;
+  }
 
   if (onEnd) {
     utterance.onend = onEnd;
