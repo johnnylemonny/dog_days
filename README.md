@@ -81,7 +81,7 @@ src/
 ```
 
 ### Exact Technology Versions
-- **Google AI SDK:** `@google/genai` (v2.17.1) with default `gemini-3.1-flash-lite` (fast & ultra-low cost) and `gemini-3.5-flash`.
+- **Google AI SDK:** `@google/genai` (v2.17.1) with default `gemini-3.5-flash-lite` (newest, fast & ultra-low cost) and `gemini-3.7-flash` (flagship multimodal workhorse).
 - **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 7 (`7.0.2`).
 - **Tooling & Build:** Vite 8 (`8.2.1` Rolldown engine) with `@tailwindcss/vite` (`4.3.3`) and manual vendor chunk splitting.
 - **Styling:** Tailwind CSS v4 (`4.3.3`) with full light & dark theme token architecture.

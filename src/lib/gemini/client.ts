@@ -2,7 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { BreedProfile, EnvironmentalAnalysis } from '../../types';
 import { getStoredApiKey, getStoredModel } from './keyVault';
 
-export async function testGeminiApiKey(apiKey: string, modelName = 'gemini-3.1-flash-lite'): Promise<{ success: boolean; message: string }> {
+export async function testGeminiApiKey(apiKey: string, modelName = 'gemini-3.5-flash-lite'): Promise<{ success: boolean; message: string }> {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({

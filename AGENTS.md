@@ -5,7 +5,7 @@
 
 - **Author & Copyright:** `johnnylemonny`
 - **Primary Technology Stack:** React 19, TypeScript 7, Vite 8 (Rolldown), Tailwind CSS v4, Lucide React, HTML5 Canvas API, Web Audio API, Web Speech API (English TTS), `@google/genai` (Google Gen AI SDK).
-- **Target Category:** *Build on Google AI* (using `gemini-3.1-flash-lite` and `gemini-3.5-flash` with structured JSON schema outputs).
+- **Target Category:** *Build on Google AI* (using `gemini-3.5-flash-lite` and `gemini-3.7-flash` with structured JSON schema outputs).
 - **Hosting:** GitHub Pages via automated workflow (`.github/workflows/deploy.yml`).
 
 ---
