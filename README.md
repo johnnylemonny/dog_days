@@ -26,7 +26,7 @@ CanisVision bridges canine biophysics and multimodal artificial intelligence to 
 
 <div align="center">
 
-### ⚡ 12-Second Interactive Experience Preview
+### ⚡ 9-Second Fast-Paced Visual Teaser
 *Demonstrating real-time Brettel-Neitz dichromacy, 20/75 visual acuity blur, and Google Gemini Multimodal telemetry.*
 
 <img src="./public/canisvision-showcase.gif" alt="CanisVision Animated Video Showcase" width="100%" />
@@ -131,6 +131,7 @@ src/
 - **Google AI SDK:** `@google/genai` (v2.17.1) with default `gemini-3.5-flash-lite` (newest, fast & ultra-low cost) and `gemini-3.7-flash` (flagship multimodal workhorse).
 - **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 7 (`7.0.2`).
 - **Tooling & Build:** Vite 8 (`8.2.1` Rolldown engine) with `@tailwindcss/vite` (`4.3.3`) and manual vendor chunk splitting.
+- **Motion Graphics & Video Engine:** Remotion (`4.0.512`) & Puppeteer-core (`25.7.0`).
 - **Styling:** Tailwind CSS v4 (`4.3.3`) with full light & dark theme token architecture.
 - **Audio & Speech:** Web Audio API (Oscillator/Gain synthesis) + Web Speech API (English TTS).
 - **Icons & Effects:** Lucide React (`1.31.0`), Canvas Confetti (`1.9.4`).
