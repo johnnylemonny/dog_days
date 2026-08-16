@@ -13,42 +13,43 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950 p-6 shadow-2xl ring-1 ring-white/10 space-y-5 scrollbar-thin scrollbar-thumb-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-950 bg-white p-6 shadow-2xl space-y-5 scrollbar-thin dark:scrollbar-thumb-slate-800 scrollbar-thumb-slate-300">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          className="absolute top-4 right-4 p-1.5 rounded-lg dark:text-slate-400 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Close Guide"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Header */}
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+        <div className="flex items-center gap-3 border-b dark:border-slate-800 border-slate-200 pb-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20 font-bold">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-black text-white">
+            <h2 className="text-base font-black dark:text-white text-slate-900">
               Canine Biophysics & Neuro-Sensory Science
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs dark:text-slate-400 text-slate-600">
               The biological foundations powering CanisVision's optical shaders and Google Gemini telemetry
             </p>
           </div>
         </div>
 
         {/* Sections */}
-        <div className="space-y-4 text-xs text-slate-300">
+        <div className="space-y-4 text-xs dark:text-slate-300 text-slate-700">
           {/* Section 1: Optics */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <h3 className="font-bold text-amber-400 flex items-center gap-2 text-sm">
+          <div className="rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-slate-50 p-4 space-y-2">
+            <h3 className="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-2 text-sm">
               <Eye className="h-4 w-4" /> 1. Dichromatic Photoreceptors & Color Space
             </h3>
             <p className="leading-relaxed">
               Unlike human trichromatic vision (which utilizes three cone classes: S-420nm, M-530nm, and L-560nm), domestic canines (*Canis lupus familiaris*) possess a <strong>dichromatic visual system</strong> equipped with only two cone types:
             </p>
-            <ul className="list-disc pl-5 space-y-1 text-slate-300">
+            <ul className="list-disc pl-5 space-y-1 dark:text-slate-300 text-slate-600">
               <li>
                 <strong>S-Cones (~429 nm):</strong> Sensitive to short blue/violet wavelengths. Blues appear vivid and highly distinguishable.
               </li>
@@ -62,8 +63,8 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
           </div>
 
           {/* Section 2: Acuity & Motion */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <h3 className="font-bold text-sky-400 flex items-center gap-2 text-sm">
+          <div className="rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-slate-50 p-4 space-y-2">
+            <h3 className="font-bold text-sky-600 dark:text-sky-400 flex items-center gap-2 text-sm">
               <Zap className="h-4 w-4" /> 2. Visual Acuity (~20/75) & Flicker Fusion Rate
             </h3>
             <p className="leading-relaxed">
@@ -75,8 +76,8 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
           </div>
 
           {/* Section 3: Tapetum Lucidum */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <h3 className="font-bold text-emerald-400 flex items-center gap-2 text-sm">
+          <div className="rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-slate-50 p-4 space-y-2">
+            <h3 className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2 text-sm">
               <Moon className="h-4 w-4" /> 3. Tapetum Lucidum (Night Vision Retro-Reflection)
             </h3>
             <p className="leading-relaxed">
@@ -85,8 +86,8 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
           </div>
 
           {/* Section 4: Olfaction */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <h3 className="font-bold text-pink-400 flex items-center gap-2 text-sm">
+          <div className="rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-slate-50 p-4 space-y-2">
+            <h3 className="font-bold text-pink-600 dark:text-pink-400 flex items-center gap-2 text-sm">
               <Wind className="h-4 w-4" /> 4. Vomeronasal Organ & Olfactory Dominance
             </h3>
             <p className="leading-relaxed">
@@ -95,8 +96,8 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
           </div>
 
           {/* Section 5: Acoustics */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
-            <h3 className="font-bold text-purple-400 flex items-center gap-2 text-sm">
+          <div className="rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-slate-50 p-4 space-y-2">
+            <h3 className="font-bold text-purple-600 dark:text-purple-400 flex items-center gap-2 text-sm">
               <Radio className="h-4 w-4" /> 5. High-Frequency & Ultrasonic Hearing (40Hz - 65kHz)
             </h3>
             <p className="leading-relaxed">
@@ -106,10 +107,10 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end border-t border-slate-800 pt-4">
+        <div className="flex justify-end border-t dark:border-slate-800 border-slate-200 pt-4">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-all cursor-pointer shadow-xs"
           >
             Close Guide
           </button>

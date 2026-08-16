@@ -1,5 +1,5 @@
 import React from 'react';
-import { Eye, Sparkles, ShieldCheck } from 'lucide-react';
+import { Sparkles, ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -7,8 +7,12 @@ export const Footer: React.FC = () => {
       <div className="max-w-[1720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs dark:text-slate-400 text-slate-600">
         {/* Left Branding */}
         <div className="flex items-center gap-2">
-          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-400 text-slate-950 font-bold">
-            <Eye className="h-3.5 w-3.5" />
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg overflow-hidden shadow-xs">
+            <img
+              src="./logo.svg"
+              alt="CanisVision"
+              className="h-full w-full object-cover"
+            />
           </div>
           <span className="font-bold dark:text-slate-200 text-slate-800">
             CanisVision

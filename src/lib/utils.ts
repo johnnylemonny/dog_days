@@ -21,7 +21,7 @@ export function generateMarkdownReport(
 **Date:** ${dateStr}  
 **Analyzed Dog Breed:** ${breed.name} (*${breed.archetype}*)  
 **AI Telemetry Engine:** Google Gemini (\`${analysis.modelUsed}\`)  
-**Auditor Signature:** \`johnnylemonny / Webilo\`
+**Auditor Signature:** \`johnnylemonny\`
 
 ---
 

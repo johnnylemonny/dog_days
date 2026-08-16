@@ -7,16 +7,16 @@
 
 [![DEV.to Challenge](https://img.shields.io/badge/DEV.to-Weekend%20Challenge%20(Dog%20Days)-blue?style=for-the-badge&logo=devdotto)](https://dev.to/challenges/weekend-2026-08-13)
 [![Category](https://img.shields.io/badge/Category-Build%20on%20Google%20AI-FFD166?style=for-the-badge&logo=google&logoColor=000)](https://ai.google.dev/)
-[![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=000)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-4.3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=000)](https://tailwindcss.com/)
+[![React 19](https://img.shields.io/badge/React-19.2.8-61DAFB?style=for-the-badge&logo=react&logoColor=000)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.4.3-646CFF?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-4.3.3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=000)](https://tailwindcss.com/)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-emerald?style=for-the-badge)](./LICENSE)
 
 **Ever wondered how your dog truly experiences the world?**  
 CanisVision bridges canine biophysics and multimodal artificial intelligence to reveal the hidden sensory realm of dogs: dichromatic vision (blue-yellow spectrum), high-frequency ultrasound acoustics, invisible scent pathways, and an AI-powered internal monologue.
 
 **Live Demo:** [https://johnnylemonny.github.io/dog_days/](https://johnnylemonny.github.io/dog_days/)  
-**Author:** `johnnylemonny` (`Webilo`)
+**Author:** `johnnylemonny`
 
 </div>
 
@@ -51,7 +51,7 @@ Humans live in a visual world rich in reds, greens, and sharp static details. Do
 - **Paws & Safety Audit:** Highlights slip-hazard floors, toxic plants (onions, grapes, oleander), and choking hazards with actionable owner recommendations.
 - **Brain Games & Enrichment Plans:** Generates custom training drills (snuffle searches, lickmat decompression) with celebratory confetti micro-interactions.
 
-### 🎛️ 3. Desktop-First Studio Workstation
+### 🎛️ 3. Workstation Studio & Controls
 - **5 Pre-Analyzed Scenarios:** Test 100% of features instantly (Living Room, Kitchen Counter, Backyard, Urban Walk, Agility Park) without an API key.
 - **Custom Photo Upload:** Drop in your own home photos to run live Gemini AI multimodal analysis.
 - **5 Breed Archetypes & Fine-Tuning:** Golden Retriever, Beagle, Border Collie, German Shepherd, and Rescue with fine-tuning sliders for Scent Focus, Prey Drive, Noise Sensitivity, and Guarding Alertness.
@@ -80,13 +80,13 @@ src/
     └── modals/          # ApiKeyModal, BiophysicsGuideModal, ExportReportModal, KeyboardShortcutsModal
 ```
 
-### Technology Matrix
+### Exact Technology Versions
 - **Google AI SDK:** `@google/genai` (v2.17.1) with default `gemini-3.1-flash-lite` (fast & ultra-low cost) and `gemini-3.5-flash`.
-- **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 5.9.
-- **Tooling & Build:** Vite 6 (`6.4.3`) with `@tailwindcss/vite` and manual vendor chunk splitting.
+- **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 5.9 (`5.9.3`).
+- **Tooling & Build:** Vite 6 (`6.4.3`) with `@tailwindcss/vite` (`4.3.3`) and manual vendor chunk splitting.
 - **Styling:** Tailwind CSS v4 (`4.3.3`) with full light & dark theme token architecture.
 - **Audio & Speech:** Web Audio API (Oscillator/Gain synthesis) + Web Speech API (English TTS).
-- **Icons & Effects:** Lucide React (`1.31.0`), Canvas Confetti.
+- **Icons & Effects:** Lucide React (`1.31.0`), Canvas Confetti (`1.9.4`).
 
 ---
 
@@ -119,14 +119,8 @@ pnpm run preview
 
 ---
 
-## 🏷️ GitHub Repository Topics
-
-`google-gemini`, `gemini-api`, `devto-challenge`, `canine-vision`, `react19`, `typescript`, `tailwindcss`, `web-audio`, `multimodal-ai`, `vite`, `hackathon`
-
----
-
 ## 📄 License & Attribution
 
-- **Author:** `johnnylemonny` (`Webilo`)
+- **Author:** `johnnylemonny`
 - **License:** PolyForm Noncommercial License 1.0.0 (see [LICENSE](./LICENSE)).
 - Created for the **DEV.to Weekend Challenge: Dog Days Edition** (*Build on Google AI*).

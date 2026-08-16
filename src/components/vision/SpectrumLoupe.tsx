@@ -30,14 +30,14 @@ export const SpectrumLoupe: React.FC<SpectrumLoupeProps> = ({
         transform: 'translate(-50%, -120%)',
       }}
     >
-      <div className="w-64 rounded-xl border border-slate-700/80 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-md ring-1 ring-white/10 text-xs text-slate-200">
+      <div className="w-64 rounded-xl border transition-colors dark:border-slate-700/80 border-slate-300 dark:bg-slate-950/95 bg-white/95 p-3 shadow-2xl backdrop-blur-md text-xs dark:text-slate-200 text-slate-800">
         {/* Loupe Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
-          <span className="font-bold text-amber-400 flex items-center gap-1.5">
+        <div className="flex items-center justify-between border-b dark:border-slate-800 border-slate-200 pb-2 mb-2">
+          <span className="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
             Biophysical Spectrum Probe
           </span>
-          <span className="font-mono text-[10px] text-sky-300 font-bold bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-800/40">
+          <span className="font-mono text-[10px] text-sky-700 dark:text-sky-300 font-bold dark:bg-sky-950/60 bg-sky-50 px-1.5 py-0.5 rounded border dark:border-sky-800/40 border-sky-200">
             ~{dominantWavelengthNm} nm
           </span>
         </div>
@@ -45,32 +45,32 @@ export const SpectrumLoupe: React.FC<SpectrumLoupeProps> = ({
         {/* Color Comparison Swatches */}
         <div className="grid grid-cols-2 gap-2 mb-2.5">
           {/* Human Trichromacy */}
-          <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
-            <div className="text-[10px] font-semibold text-slate-400 mb-1">
-              Human Trichromatic
+          <div className="rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-50 p-2">
+            <div className="text-[10px] font-semibold dark:text-slate-400 text-slate-500 mb-1">
+              Human Eye
             </div>
             <div className="flex items-center gap-2">
               <div
-                className="h-6 w-6 rounded-md border border-white/20 shadow-inner"
+                className="h-6 w-6 rounded-md border border-black/10 dark:border-white/20 shadow-inner"
                 style={{ backgroundColor: humanHex }}
               />
-              <span className="font-mono text-[11px] text-slate-300 uppercase">
+              <span className="font-mono text-[11px] dark:text-slate-300 text-slate-700 uppercase font-semibold">
                 {humanHex}
               </span>
             </div>
           </div>
 
           {/* Canine Dichromacy */}
-          <div className="rounded-lg border border-amber-850 bg-amber-950/20 p-2">
-            <div className="text-[10px] font-semibold text-amber-400 mb-1">
-              Dog Dichromatic
+          <div className="rounded-lg border dark:border-amber-900/40 border-amber-200 dark:bg-amber-950/20 bg-amber-50/60 p-2">
+            <div className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 mb-1">
+              Dog Eye
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="h-6 w-6 rounded-md border border-amber-400/40 shadow-inner"
                 style={{ backgroundColor: canineHex }}
               />
-              <span className="font-mono text-[11px] text-amber-300 uppercase">
+              <span className="font-mono text-[11px] text-amber-700 dark:text-amber-300 uppercase font-semibold">
                 {canineHex}
               </span>
             </div>
@@ -78,7 +78,7 @@ export const SpectrumLoupe: React.FC<SpectrumLoupeProps> = ({
         </div>
 
         {/* Biological Explanation Note */}
-        <p className="text-[10.5px] leading-relaxed text-slate-300 bg-slate-900/60 p-2 rounded-md border border-slate-800/70">
+        <p className="text-[10.5px] leading-relaxed dark:text-slate-300 text-slate-600 dark:bg-slate-900/60 bg-slate-100 p-2 rounded-md border dark:border-slate-800/70 border-slate-200">
           {caninePerceptionNote}
         </p>
       </div>
