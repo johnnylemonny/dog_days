@@ -35,16 +35,15 @@ export const Header: React.FC<HeaderProps> = ({
   const currentModel = getStoredModel();
   const hasKey = isCustomKeySet || !!getStoredApiKey();
 
-  // Clean, short label for mobile screen widths
-  const shortModelLabel = currentModel.replace('gemini-', '').replace('-lite', '-L');
+  // Shorten model name for ultra-narrow mobile viewports
+  const shortModelName = currentModel.replace('gemini-', '').replace('-preview', '');
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b transition-colors dark:border-slate-800/80 border-slate-200/90 dark:bg-slate-950/90 bg-white/90 backdrop-blur-md px-3 sm:px-4 lg:px-6 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 shadow-xs">
-      <div className="flex items-center justify-between gap-2 max-w-[1720px] mx-auto">
+    <header className="sticky top-0 z-30 w-full max-w-full overflow-x-hidden border-b transition-colors dark:border-slate-800/80 border-slate-200/90 dark:bg-slate-950/90 bg-white/90 backdrop-blur-md px-2.5 sm:px-4 lg:px-6 py-2 sm:py-2.5 shadow-xs">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-4 max-w-[1720px] mx-auto w-full min-w-0">
         {/* Logo & Brand Title */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* New Custom Brand Vector Logo */}
-          <div className="relative flex h-8.5 w-8.5 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden shadow-md shadow-amber-500/20 ring-1 ring-white/20">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+          <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden shadow-md shadow-amber-500/20 ring-1 ring-white/20">
             <img
               src="./logo.svg"
               alt="CanisVision Logo"
@@ -52,16 +51,16 @@ export const Header: React.FC<HeaderProps> = ({
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <h1 className="text-sm sm:text-base md:text-lg font-black tracking-tight dark:text-white text-slate-900 flex items-center gap-0.5">
+              <h1 className="text-xs sm:text-base md:text-lg font-black tracking-tight dark:text-white text-slate-900 flex items-center gap-0.5 truncate">
                 Canis<span className="text-amber-500 dark:text-amber-400">Vision</span>
               </h1>
-              <span className="text-[9px] font-bold dark:text-amber-300 text-amber-700 dark:bg-amber-950/60 bg-amber-50 border dark:border-amber-800/50 border-amber-300 px-1.5 py-0.2 rounded-full hidden md:inline-flex items-center gap-1">
+              <span className="text-[9px] sm:text-[10px] font-bold dark:text-amber-300 text-amber-700 dark:bg-amber-950/60 bg-amber-50 border dark:border-amber-800/50 border-amber-300 px-1.5 sm:px-2 py-0.5 rounded-full hidden md:inline-flex items-center gap-1">
                 <Sparkles className="h-2.5 w-2.5" /> DEV.to Challenge
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] dark:text-slate-400 text-slate-500 hidden sm:block">
+            <p className="text-[10px] sm:text-[11px] dark:text-slate-400 text-slate-500 hidden sm:block truncate">
               Canine Senses Simulation & Behavioral Telemetry
             </p>
           </div>
@@ -72,36 +71,31 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Active Model Pill */}
           <button
             onClick={onOpenKeyModal}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 h-8.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-slate-100/90 text-xs font-mono dark:text-slate-300 text-slate-700 hover:border-amber-500/50 transition-all cursor-pointer group whitespace-nowrap"
+            className="flex items-center gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-slate-100/90 font-mono dark:text-slate-300 text-slate-700 hover:border-amber-500/50 transition-all cursor-pointer group text-[10px] sm:text-xs"
             title="Configure Google Gemini Model & API Key"
           >
             <span
-              className={`h-2 w-2 shrink-0 rounded-full ${
+              className={`h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full ${
                 hasKey ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
               }`}
             />
-            <span className="hidden lg:inline dark:text-slate-400 text-slate-500">Model:</span>
-            {/* Desktop model label */}
-            <span className="hidden sm:inline font-semibold text-sky-600 dark:text-sky-300 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors text-xs">
-              {currentModel}
-            </span>
-            {/* Compact mobile model label */}
-            <span className="sm:hidden font-semibold text-sky-600 dark:text-sky-300 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors text-[11px]">
-              {shortModelLabel}
+            <span className="hidden xl:inline dark:text-slate-400 text-slate-500">Model:</span>
+            <span className="font-semibold text-sky-600 dark:text-sky-300 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors hidden xs:inline sm:hidden md:inline">
+              {shortModelName}
             </span>
           </button>
 
           {/* Key Vault Button */}
           <button
             onClick={onOpenKeyModal}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 h-8.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shadow-xs whitespace-nowrap ${
+            className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10.5px] sm:text-xs font-semibold transition-all cursor-pointer shadow-xs ${
               hasKey
                 ? 'border dark:border-emerald-500/40 border-emerald-300 dark:bg-emerald-950/30 bg-emerald-50 dark:text-emerald-300 text-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
                 : 'border dark:border-amber-500/40 border-amber-300 dark:bg-amber-950/30 bg-amber-50 dark:text-amber-300 text-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 animate-pulse'
             }`}
-            title="Set API Key"
+            title="Google Gemini Key Vault"
           >
-            <Key className="h-3.5 w-3.5 shrink-0" />
+            <Key className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span className="hidden sm:inline">
               {hasKey ? 'Key Active' : 'Set Key'}
             </span>
@@ -110,49 +104,49 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Science Guide */}
           <button
             onClick={onOpenBiophysicsGuide}
-            className="flex items-center gap-1.5 px-2 sm:px-2.5 h-8.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 text-xs font-medium dark:text-slate-300 text-slate-700 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-300 transition-all cursor-pointer"
+            className="flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 text-[10.5px] sm:text-xs font-medium dark:text-slate-300 text-slate-700 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-300 transition-all cursor-pointer"
             title="Biophysics & Science Documentation"
             aria-label="Science Guide"
           >
-            <BookOpen className="h-3.5 w-3.5 shrink-0" />
+            <BookOpen className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Science Guide</span>
           </button>
 
           {/* Sound FX Toggle */}
           <button
             onClick={onToggleSound}
-            className="h-8.5 w-8.5 flex items-center justify-center rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
             title={soundEnabled ? 'Disable Audio Simulation' : 'Enable Audio Simulation'}
             aria-label="Toggle Sound Effects"
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-sky-500 dark:text-sky-400" />
+              <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-sky-500 dark:text-sky-400" />
             ) : (
-              <VolumeX className="h-4 w-4 text-slate-400" />
+              <VolumeX className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-400" />
             )}
           </button>
 
-          {/* Keyboard Shortcuts (Desktop only) */}
+          {/* Keyboard Shortcuts (hidden on mobile touch screens) */}
           <button
             onClick={onOpenShortcuts}
-            className="h-8.5 w-8.5 items-center justify-center rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer hidden md:flex shrink-0"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer hidden lg:flex"
             title="Keyboard Shortcuts"
             aria-label="Keyboard Shortcuts"
           >
-            <Keyboard className="h-4 w-4" />
+            <Keyboard className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
 
           {/* Theme Toggle */}
           <button
             onClick={onToggleTheme}
-            className="h-8.5 w-8.5 flex items-center justify-center rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-amber-500 dark:hover:text-amber-400 transition-all cursor-pointer"
             title="Toggle Light / Dark Mode"
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400" />
+              <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400" />
             ) : (
-              <Moon className="h-4 w-4 text-slate-700" />
+              <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-700" />
             )}
           </button>
 
@@ -161,12 +155,12 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://github.com/johnnylemonny/dog_days"
             target="_blank"
             rel="noopener noreferrer"
-            className="h-8.5 w-8.5 flex items-center justify-center rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all shrink-0"
+            className="p-1.5 rounded-lg border dark:border-slate-800 border-slate-200 dark:bg-slate-900/80 bg-slate-100 dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white transition-all hidden xs:flex"
             title="View on GitHub (johnnylemonny/dog_days)"
             aria-label="GitHub Repository"
           >
             <svg
-              className="h-4 w-4 fill-current"
+              className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >

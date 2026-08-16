@@ -150,7 +150,7 @@ export const SplitSensoryCanvas: React.FC<SplitSensoryCanvasProps> = ({
     <div
       ref={containerRef}
       className={`relative w-full rounded-2xl border dark:border-slate-800 border-slate-300 dark:bg-slate-950 bg-slate-900 overflow-hidden select-none shadow-2xl group ${
-        isFullscreen ? 'h-screen' : 'aspect-[16/10] max-h-[46vh] sm:max-h-[640px]'
+        isFullscreen ? 'h-screen' : 'aspect-[16/10] max-h-[640px]'
       }`}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

@@ -39,44 +39,44 @@ export const TelemetryDashboard: React.FC<TelemetryDashboardProps> = ({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 w-full max-w-full overflow-x-hidden min-w-0">
       {/* Action Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-2.5 shadow-sm dark:shadow-xl backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-2 sm:p-2.5 shadow-sm dark:shadow-xl backdrop-blur-md w-full min-w-0">
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 w-full sm:w-auto">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'all'
                 ? 'bg-amber-400 text-slate-950 shadow-xs'
                 : 'dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-slate-800 bg-slate-100 dark:bg-transparent'
             }`}
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center justify-center gap-1.5">
               <Layers className="h-3.5 w-3.5" /> All Insights
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('monologue')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'monologue'
                 ? 'bg-amber-400 text-slate-950 shadow-xs'
                 : 'dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-slate-800 bg-slate-100 dark:bg-transparent'
             }`}
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center justify-center gap-1.5">
               <Activity className="h-3.5 w-3.5" /> Dog Thoughts
             </span>
           </button>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
           {/* Export Report */}
           <button
             onClick={onOpenExportReport}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border dark:border-slate-700 border-slate-300 dark:bg-slate-950/80 bg-slate-50 dark:text-slate-200 text-slate-700 text-xs font-bold hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300 transition-all cursor-pointer shadow-xs"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border dark:border-slate-700 border-slate-300 dark:bg-slate-950/80 bg-slate-50 dark:text-slate-200 text-slate-700 text-xs font-bold hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300 transition-all cursor-pointer shadow-xs whitespace-nowrap"
             title="Export Senses & Safety Report"
           >
             <FileText className="h-3.5 w-3.5" />
@@ -87,7 +87,7 @@ export const TelemetryDashboard: React.FC<TelemetryDashboardProps> = ({
           <button
             onClick={onReanalyzeWithGemini}
             disabled={isAnalyzing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black transition-all cursor-pointer shadow-md shadow-amber-500/20 disabled:opacity-50"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black transition-all cursor-pointer shadow-md shadow-amber-500/20 disabled:opacity-50 whitespace-nowrap"
             title="Run Live Multimodal Scene Analysis via Gemini"
           >
             <Sparkles className={`h-3.5 w-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />

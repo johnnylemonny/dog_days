@@ -65,7 +65,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-200 ${
+      className={`min-h-screen flex flex-col w-full max-w-full overflow-x-hidden transition-colors duration-200 ${
         theme === 'dark'
           ? 'bg-slate-950 text-slate-100 selection:bg-amber-400 selection:text-slate-950'
           : 'bg-slate-50 text-slate-900 selection:bg-amber-400 selection:text-slate-950'
@@ -84,7 +84,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Desktop Workstation Studio */}
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden min-w-0">
         <DesktopStudio
           onOpenKeyModal={() => setIsKeyModalOpen(true)}
           onOpenExportReport={handleOpenExport}

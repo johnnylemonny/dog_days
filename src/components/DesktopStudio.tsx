@@ -76,7 +76,7 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
       category: 'indoor',
       description: 'User-provided physical environment analyzed for canine sensory perception.',
       imageUrl: dataUrl,
-      analysis: currentScene.analysis, // temporary fallback while analyzing
+      analysis: currentScene.analysis,
     };
 
     setCurrentScene(newScene);
@@ -192,7 +192,7 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
   }, [activeAnalysis]);
 
   return (
-    <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-4 lg:px-6 py-4 space-y-4">
+    <div className="w-full max-w-[1720px] mx-auto px-2.5 sm:px-4 lg:px-6 py-3 sm:py-4 space-y-3.5 sm:space-y-4 overflow-x-hidden min-w-0">
       {/* Alert Banner if Error or Setup Note */}
       {analysisError && (
         <div className="flex items-center justify-between p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs shadow-md animate-in fade-in">
@@ -210,11 +210,11 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
       )}
 
       {/* Main 3-Column Desktop Workstation */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start w-full min-w-0">
         {/* ========================================================= */}
         {/* LEFT COLUMN: Controls & Environment (3 cols on wide screens) */}
         {/* ========================================================= */}
-        <div className="lg:col-span-3 space-y-4 order-2 lg:order-1">
+        <div className="lg:col-span-3 space-y-3.5 sm:space-y-4 order-2 lg:order-1 w-full min-w-0">
           <SceneSelector
             currentScene={currentScene}
             onSelectPreset={handleSelectPreset}
@@ -237,7 +237,7 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
         {/* ========================================================= */}
         {/* CENTER STAGE: Panoramic Sensory Canvas (5 cols)          */}
         {/* ========================================================= */}
-        <div className="lg:col-span-5 space-y-3 order-1 lg:order-2">
+        <div className="lg:col-span-5 space-y-3 order-1 lg:order-2 w-full min-w-0">
           {/* Main Interactive Sensory Canvas */}
           <SplitSensoryCanvas
             imageUrl={currentScene.imageUrl}
@@ -252,23 +252,23 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
           />
 
           {/* Scene Meta Bar */}
-          <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-3.5 shadow-sm dark:shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-            <div className="space-y-0.5">
+          <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-3 sm:p-3.5 shadow-sm dark:shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-xs w-full min-w-0">
+            <div className="space-y-0.5 min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <h3 className="font-bold dark:text-white text-slate-900 text-sm">
+                <h3 className="font-bold dark:text-white text-slate-900 text-xs sm:text-sm truncate">
                   {currentScene.title}
                 </h3>
-                <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400 dark:bg-amber-950/60 bg-amber-50 px-2 py-0.5 rounded-full border dark:border-amber-800/40 border-amber-300 capitalize font-bold">
+                <span className="font-mono text-[9.5px] sm:text-[10px] text-amber-700 dark:text-amber-400 dark:bg-amber-950/60 bg-amber-50 px-2 py-0.5 rounded-full border dark:border-amber-800/40 border-amber-300 capitalize font-bold shrink-0">
                   {currentScene.category}
                 </span>
               </div>
-              <p className="text-[11px] dark:text-slate-400 text-slate-600">
+              <p className="text-[10.5px] sm:text-[11px] dark:text-slate-400 text-slate-600 line-clamp-2">
                 {currentScene.description}
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-[11px] text-sky-700 dark:text-sky-300 dark:bg-sky-950/80 bg-sky-50 px-2.5 py-1 rounded-lg border dark:border-sky-800/40 border-sky-200 font-semibold">
+              <span className="font-mono text-[10.5px] sm:text-[11px] text-sky-700 dark:text-sky-300 dark:bg-sky-950/80 bg-sky-50 px-2 sm:px-2.5 py-1 rounded-lg border dark:border-sky-800/40 border-sky-200 font-semibold">
                 Dog: <strong>{selectedBreed.name}</strong>
               </span>
             </div>
@@ -278,7 +278,7 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
         {/* ========================================================= */}
         {/* RIGHT COLUMN: Cognitive Telemetry Stream (4 cols)         */}
         {/* ========================================================= */}
-        <div className="lg:col-span-4 space-y-4 order-3">
+        <div className="lg:col-span-4 space-y-3.5 sm:space-y-4 order-3 w-full min-w-0">
           <TelemetryDashboard
             analysis={activeAnalysis}
             breed={selectedBreed}
