@@ -15,7 +15,7 @@
 **Ever wondered how your dog truly experiences the world?**  
 CanisVision bridges canine biophysics and multimodal artificial intelligence to reveal the hidden sensory realm of dogs: dichromatic vision (blue-yellow spectrum), high-frequency ultrasound acoustics, invisible scent pathways, and an AI-powered internal monologue.
 
-**Live Application:** [https://johnnylemonny.github.io/dog_days/](https://johnnylemonny.github.io/dog_days/)  
+**Live Application:** [https://johnnylemonny.github.io/canisvision/](https://johnnylemonny.github.io/canisvision/)  
 **Author:** `johnnylemonny`
 
 </div>
@@ -151,8 +151,8 @@ CanisVision is **100% serverless and client-side**:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/johnnylemonny/dog_days.git
-cd dog_days
+git clone https://github.com/johnnylemonny/canisvision.git
+cd canisvision
 
 # 2. Install dependencies (using pnpm)
 pnpm install
