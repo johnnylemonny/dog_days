@@ -8,7 +8,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CanisVisionShowcase"
         component={CanisVisionShowcase}
-        durationInFrames={360} // 12 seconds @ 30fps
+        durationInFrames={270} // 9 seconds @ 30fps (fast, punchy, zero fluff)
         fps={30}
         width={1280}
         height={720}
