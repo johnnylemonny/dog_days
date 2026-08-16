@@ -192,29 +192,30 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
   }, [activeAnalysis]);
 
   return (
-    <div className="w-full max-w-[1720px] mx-auto px-2.5 sm:px-4 lg:px-6 py-3 sm:py-4 space-y-3.5 sm:space-y-4 overflow-x-hidden min-w-0">
+    <div className="w-full max-w-[1800px] mx-auto px-2.5 sm:px-4 lg:px-6 py-2.5 sm:py-3 lg:h-[calc(100vh-3.75rem)] lg:overflow-hidden flex flex-col min-w-0">
       {/* Alert Banner if Error or Setup Note */}
       {analysisError && (
-        <div className="flex items-center justify-between p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs shadow-md animate-in fade-in">
-          <div className="flex items-center gap-2">
+        <div className="mb-2.5 flex items-center justify-between p-2.5 sm:p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs shadow-md animate-in fade-in shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
             <AlertCircle className="h-4 w-4 text-amber-500 shrink-0" />
-            <span>{analysisError}</span>
+            <span className="truncate">{analysisError}</span>
           </div>
           <button
             onClick={onOpenKeyModal}
-            className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 text-[11px] transition-colors shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 text-[11px] transition-colors shrink-0 cursor-pointer ml-2"
           >
             Configure Key
           </button>
         </div>
       )}
 
-      {/* Main 3-Column Desktop Workstation */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start w-full min-w-0">
+      {/* Main 3-Column Cockpit Studio */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch w-full flex-1 min-w-0 lg:overflow-hidden">
         {/* ========================================================= */}
-        {/* LEFT COLUMN: Controls & Environment (3 cols on wide screens) */}
+        {/* LEFT COLUMN: Controls & Environment (3 cols)              */}
+        {/* Independent scrollable panel on desktop                   */}
         {/* ========================================================= */}
-        <div className="lg:col-span-3 space-y-3.5 sm:space-y-4 order-2 lg:order-1 w-full min-w-0">
+        <aside className="lg:col-span-3 space-y-3.5 order-2 lg:order-1 w-full min-w-0 lg:h-full lg:overflow-y-auto lg:pr-1.5 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-800 scrollbar-track-transparent">
           <SceneSelector
             currentScene={currentScene}
             onSelectPreset={handleSelectPreset}
@@ -232,27 +233,30 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
             filterState={filterState}
             onChange={setFilterState}
           />
-        </div>
+        </aside>
 
         {/* ========================================================= */}
         {/* CENTER STAGE: Panoramic Sensory Canvas (5 cols)          */}
+        {/* Pinned & Prominent in view                                */}
         {/* ========================================================= */}
-        <div className="lg:col-span-5 space-y-3 order-1 lg:order-2 w-full min-w-0">
+        <main className="lg:col-span-5 space-y-3 order-1 lg:order-2 w-full min-w-0 lg:h-full lg:flex lg:flex-col lg:overflow-y-auto lg:px-0.5 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-800 scrollbar-track-transparent">
           {/* Main Interactive Sensory Canvas */}
-          <SplitSensoryCanvas
-            imageUrl={currentScene.imageUrl}
-            filterState={filterState}
-            analysis={activeAnalysis}
-            selectedVectorId={selectedVectorId}
-            onSelectVector={setSelectedVectorId}
-            onUpdateSplitPosition={(pos) =>
-              setFilterState((prev) => ({ ...prev, splitPosition: pos }))
-            }
-            soundEnabled={soundEnabled}
-          />
+          <div className="w-full shrink-0">
+            <SplitSensoryCanvas
+              imageUrl={currentScene.imageUrl}
+              filterState={filterState}
+              analysis={activeAnalysis}
+              selectedVectorId={selectedVectorId}
+              onSelectVector={setSelectedVectorId}
+              onUpdateSplitPosition={(pos) =>
+                setFilterState((prev) => ({ ...prev, splitPosition: pos }))
+              }
+              soundEnabled={soundEnabled}
+            />
+          </div>
 
           {/* Scene Meta Bar */}
-          <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-3 sm:p-3.5 shadow-sm dark:shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-xs w-full min-w-0">
+          <div className="rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-900/90 bg-white p-3 sm:p-3.5 shadow-sm dark:shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-xs w-full min-w-0 shrink-0">
             <div className="space-y-0.5 min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <h3 className="font-bold dark:text-white text-slate-900 text-xs sm:text-sm truncate">
@@ -273,12 +277,13 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
               </span>
             </div>
           </div>
-        </div>
+        </main>
 
         {/* ========================================================= */}
         {/* RIGHT COLUMN: Cognitive Telemetry Stream (4 cols)         */}
+        {/* Independent scrollable telemetry stream on desktop        */}
         {/* ========================================================= */}
-        <div className="lg:col-span-4 space-y-3.5 sm:space-y-4 order-3 w-full min-w-0">
+        <aside className="lg:col-span-4 space-y-3.5 order-3 w-full min-w-0 lg:h-full lg:overflow-y-auto lg:pl-1.5 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-800 scrollbar-track-transparent">
           <TelemetryDashboard
             analysis={activeAnalysis}
             breed={selectedBreed}
@@ -291,7 +296,7 @@ export const DesktopStudio: React.FC<DesktopStudioProps> = ({
             isAnalyzing={isAnalyzing}
             soundEnabled={soundEnabled}
           />
-        </div>
+        </aside>
       </div>
     </div>
   );
