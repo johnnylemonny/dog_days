@@ -28,6 +28,11 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+
+# Local challenge drafts & submission assets
+DEVTO_POST.md
+public/devto-cover.*
+scripts/render-cover.mjs
 *.sw?
 Thumbs.db
 
