@@ -15,8 +15,43 @@
 **Ever wondered how your dog truly experiences the world?**  
 CanisVision bridges canine biophysics and multimodal artificial intelligence to reveal the hidden sensory realm of dogs: dichromatic vision (blue-yellow spectrum), high-frequency ultrasound acoustics, invisible scent pathways, and an AI-powered internal monologue.
 
-**Live Demo:** [https://johnnylemonny.github.io/dog_days/](https://johnnylemonny.github.io/dog_days/)  
+**Live Application:** [https://johnnylemonny.github.io/dog_days/](https://johnnylemonny.github.io/dog_days/)  
 **Author:** `johnnylemonny`
+
+</div>
+
+---
+
+## 📸 Interface & Workstation Showcase
+
+<div align="center">
+
+### 🎛️ Desktop Studio Cockpit (Obsidian Dark Mode)
+*Anchored dual-spectrum sensory canvas with independent scrolling panels for environmental controls and real-time AI telemetry.*
+
+<img src="./public/screenshots/cockpit-dark.png" alt="CanisVision Desktop Cockpit Dark Mode" width="100%" />
+
+<br/>
+
+### ☀️ High-Contrast Light Mode
+*Clean, accessible veterinary laboratory aesthetic.*
+
+<img src="./public/screenshots/cockpit-light.png" alt="CanisVision Desktop Light Mode" width="100%" />
+
+<br/>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center">
+<b>📱 Mobile Single-Column Layout (iPhone 16 Pro Max / Pixel 10)</b><br/><br/>
+<img src="./public/screenshots/mobile-view.png" alt="CanisVision Mobile Responsive View" width="85%" />
+</td>
+<td width="50%" align="center">
+<b>🔬 Canine Biophysics & Neuro-Sensory Guide</b><br/><br/>
+<img src="./public/screenshots/science-guide.png" alt="Canine Biophysics Science Guide" width="95%" />
+</td>
+</tr>
+</table>
 
 </div>
 
@@ -51,13 +86,14 @@ Humans live in a visual world rich in reds, greens, and sharp static details. Do
 - **Paws & Safety Audit:** Highlights slip-hazard floors, toxic plants (onions, grapes, oleander), and choking hazards with actionable owner recommendations.
 - **Brain Games & Enrichment Plans:** Generates custom training drills (snuffle searches, lickmat decompression) with celebratory confetti micro-interactions.
 
-### 🎛️ 3. Workstation Studio & Controls
+### 🎛️ 3. Pro Cockpit Studio & Controls
+- **Anchored 3-Column Workstation:** The central sensory canvas stays anchored in view while side controls and multi-dimensional telemetry scroll smoothly and independently.
 - **5 Pre-Analyzed Scenarios:** Test 100% of features instantly (Living Room, Kitchen Counter, Backyard, Urban Walk, Agility Park) without an API key.
 - **Custom Photo Upload:** Drop in your own home photos to run live Gemini AI multimodal analysis.
 - **5 Breed Archetypes & Fine-Tuning:** Golden Retriever, Beagle, Border Collie, German Shepherd, and Rescue with fine-tuning sliders for Scent Focus, Prey Drive, Noise Sensitivity, and Guarding Alertness.
 - **Keyboard Shortcuts:** `Space` (toggle split), `1-5` (switch scenes), `H` (scents), `S` (sounds), `Z` (hazards), `L` (loupe), `F` (fullscreen), `M` (read monologue).
 - **Exportable Telemetry Reports:** Export formatted Markdown audit reports ready for veterinary behaviorists and dog owners.
-- **Theme Engine:** Clean high-contrast Light Mode and obsidian dark mode.
+- **Dual-Theme Engine:** Obsidian dark mode and high-contrast light mode.
 
 ---
 
