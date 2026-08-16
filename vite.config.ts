@@ -14,10 +14,18 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'genai-vendor': ['@google/genai'],
-          'lucide-icons': ['lucide-react'],
+        manualChunks(id: string) {
+          if (id.includes('node_modules')) {
+            if (id.includes('@google/genai')) {
+              return 'genai-vendor';
+            }
+            if (id.includes('lucide-react')) {
+              return 'lucide-icons';
+            }
+            if (id.includes('react/') || id.includes('react-dom/')) {
+              return 'react-vendor';
+            }
+          }
         },
       },
     },

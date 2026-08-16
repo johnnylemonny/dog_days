@@ -8,7 +8,7 @@
 [![DEV.to Challenge](https://img.shields.io/badge/DEV.to-Weekend%20Challenge%20(Dog%20Days)-blue?style=for-the-badge&logo=devdotto)](https://dev.to/challenges/weekend-2026-08-13)
 [![Category](https://img.shields.io/badge/Category-Build%20on%20Google%20AI-FFD166?style=for-the-badge&logo=google&logoColor=000)](https://ai.google.dev/)
 [![React 19](https://img.shields.io/badge/React-19.2.8-61DAFB?style=for-the-badge&logo=react&logoColor=000)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.4.3-646CFF?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.2.1-646CFF?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-4.3.3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=000)](https://tailwindcss.com/)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-emerald?style=for-the-badge)](./LICENSE)
 
@@ -82,8 +82,8 @@ src/
 
 ### Exact Technology Versions
 - **Google AI SDK:** `@google/genai` (v2.17.1) with default `gemini-3.1-flash-lite` (fast & ultra-low cost) and `gemini-3.5-flash`.
-- **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 5.9 (`5.9.3`).
-- **Tooling & Build:** Vite 6 (`6.4.3`) with `@tailwindcss/vite` (`4.3.3`) and manual vendor chunk splitting.
+- **Frontend Engine:** React 19 (`19.2.8`) & TypeScript 7 (`7.0.2`).
+- **Tooling & Build:** Vite 8 (`8.2.1` Rolldown engine) with `@tailwindcss/vite` (`4.3.3`) and manual vendor chunk splitting.
 - **Styling:** Tailwind CSS v4 (`4.3.3`) with full light & dark theme token architecture.
 - **Audio & Speech:** Web Audio API (Oscillator/Gain synthesis) + Web Speech API (English TTS).
 - **Icons & Effects:** Lucide React (`1.31.0`), Canvas Confetti (`1.9.4`).
