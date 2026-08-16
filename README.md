@@ -22,9 +22,20 @@ CanisVision bridges canine biophysics and multimodal artificial intelligence to 
 
 ---
 
-## 📸 Interface & Workstation Showcase
+## 🎬 Animated Video & Studio Showcase
 
 <div align="center">
+
+### ⚡ 12-Second Interactive Experience Preview
+*Demonstrating real-time Brettel-Neitz dichromacy, 20/75 visual acuity blur, and Google Gemini Multimodal telemetry.*
+
+<img src="./public/canisvision-showcase.gif" alt="CanisVision Animated Video Showcase" width="100%" />
+
+<br/>
+
+*High-definition MP4 available at [`public/canisvision-showcase.mp4`](./public/canisvision-showcase.mp4)*
+
+<br/>
 
 ### 🎛️ Desktop Studio Cockpit (Obsidian Dark Mode)
 *Anchored dual-spectrum sensory canvas with independent scrolling panels for environmental controls and real-time AI telemetry.*
