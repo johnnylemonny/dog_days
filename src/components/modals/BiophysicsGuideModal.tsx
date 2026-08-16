@@ -13,8 +13,8 @@ export const BiophysicsGuideModal: React.FC<BiophysicsGuideModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-950 bg-white p-6 shadow-2xl space-y-5 scrollbar-thin dark:scrollbar-thumb-slate-800 scrollbar-thumb-slate-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border transition-colors dark:border-slate-800 border-slate-200 dark:bg-slate-950 bg-white p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 scrollbar-thin dark:scrollbar-thumb-slate-800 scrollbar-thumb-slate-300">
         {/* Close Button */}
         <button
           onClick={onClose}
