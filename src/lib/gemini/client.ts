@@ -2,6 +2,59 @@ import { GoogleGenAI } from '@google/genai';
 import { BreedProfile, EnvironmentalAnalysis } from '../../types';
 import { getStoredApiKey, getStoredModel } from './keyVault';
 
+/**
+ * Converts any image source (Data URL, HTTP/HTTPS URL, relative path, or Blob) into base64 bytes and mimeType.
+ */
+async function resolveImageBase64(urlOrData: string, fallbackMime = 'image/jpeg'): Promise<{ base64: string; mimeType: string }> {
+  // Case 1: Already a data URL
+  if (urlOrData.startsWith('data:')) {
+    const [header, base64] = urlOrData.split(',');
+    const mimeMatch = header.match(/data:([^;]+)/);
+    const mimeType = mimeMatch ? mimeMatch[1] : fallbackMime;
+    return { base64, mimeType };
+  }
+
+  // Case 2: Fetch via network blob
+  try {
+    const res = await fetch(urlOrData);
+    const blob = await res.blob();
+    const mimeType = blob.type || fallbackMime;
+
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result as string;
+        const base64 = result.includes(',') ? result.split(',')[1] : result;
+        resolve({ base64, mimeType });
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    // Case 3: Canvas fallback if fetch encounters CORS restrictions
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width || 800;
+        canvas.height = img.naturalHeight || img.height || 600;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Failed to create canvas context'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        const base64 = dataUrl.split(',')[1];
+        resolve({ base64, mimeType: 'image/jpeg' });
+      };
+      img.onerror = () => reject(new Error('Failed to load image for Gemini analysis.'));
+      img.src = urlOrData;
+    });
+  }
+}
+
 export async function testGeminiApiKey(apiKey: string, modelName = 'gemini-3.5-flash-lite'): Promise<{ success: boolean; message: string }> {
   try {
     const ai = new GoogleGenAI({ apiKey });
@@ -21,8 +74,8 @@ export async function testGeminiApiKey(apiKey: string, modelName = 'gemini-3.5-f
 }
 
 export async function analyzeEnvironmentWithGemini(
-  base64ImageData: string,
-  mimeType: string,
+  imageSource: string,
+  _mimeType: string,
   breed: BreedProfile,
   customApiKey?: string
 ): Promise<EnvironmentalAnalysis> {
@@ -34,10 +87,8 @@ export async function analyzeEnvironmentWithGemini(
   const model = getStoredModel();
   const ai = new GoogleGenAI({ apiKey });
 
-  // Clean base64 data if it includes a data URL prefix
-  const cleanBase64 = base64ImageData.includes(',')
-    ? base64ImageData.split(',')[1]
-    : base64ImageData;
+  // Ensure image is cleanly resolved to base64 bytes
+  const { base64, mimeType } = await resolveImageBase64(imageSource, _mimeType || 'image/jpeg');
 
   const systemInstruction = `You are CanisVision, a world-class veterinary ethologist, canine sensory biophysicist, and AI behaviorist.
 Your mission is to analyze visual environments from a canine neuro-sensory perspective.
@@ -135,7 +186,7 @@ Deconstruct the scene and output a single JSON object with EXACTLY this structur
             {
               inlineData: {
                 mimeType,
-                data: cleanBase64,
+                data: base64,
               },
             },
           ],
